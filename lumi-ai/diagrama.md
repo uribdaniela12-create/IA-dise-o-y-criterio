@@ -5,8 +5,10 @@ flowchart TD
  A[Inicio sin mensajes] --> B[Escribir una consulta o elegir ejemplo]
  B --> C{¿Hay texto?}
  C -->|No| B
- C -->|Sí| D[Mostrar consulta y estado de carga]
- D --> E{¿Hay respuesta preparada?}
+ C -->|Sí| J[Ocultar datos sensibles] --> D[Mostrar consulta protegida y estado de carga]
+ D --> K{¿Alto impacto o posible sesgo?}
+ K -->|Sí| H
+ K -->|No| E{¿Hay respuesta preparada?}
  E -->|Sí| F[Leer respuesta y verificar referencia si existe]
  E -->|No| G[Explicar el límite y ofrecer reintento]
  G --> B
