@@ -1,26 +1,42 @@
-             INICIO
-                ↓
-      El usuario abre LUMI AI
-                ↓
-        Escribe una pregunta
-                ↓
-       El asistente la analiza
-                ↓
-      ¿Reconoce la pregunta?
-           /          \
-         SÍ            NO
-         ↓              ↓
-  Muestra respuesta   Muestra error
-         ↓              ↓
-  Presenta la fuente  Ofrece ayuda humana
-         ↓              ↓
-  Usuario verifica   Contactar instructor
-   la información          ↓
-         ↓                FIN
-        FIN
+# Semana 1 · Flujo de LUMI
 
+~~~mermaid
+flowchart TD
+ A[Inicio sin mensajes] --> B[Escribir una consulta o elegir ejemplo]
+ B --> C{¿Hay texto?}
+ C -->|No| B
+ C -->|Sí| D[Mostrar consulta y estado de carga]
+ D --> E{¿Hay respuesta preparada?}
+ E -->|Sí| F[Leer respuesta y verificar referencia si existe]
+ E -->|No| G[Explicar el límite y ofrecer reintento]
+ G --> B
+ G --> H[Preparar consulta para el instructor]
+ F --> H
+ H --> I[Revisar y copiar o abrir el correo]
+ D -->|Reiniciar| A
+~~~
 
-### Review de la sesión – LUMI AI
+## Prueba de navegación
+
+1. Al abrir la maqueta aparece el saludo sin historial.
+2. Selecciona «¿Qué es HTML?». Durante la espera se bloquea un segundo envío. Al terminar se puede abrir la referencia.
+3. Escribe «¿Cuál es la clave del aula Z9?». LUMI reconoce que carece de información. Prueba otra pregunta o elige al instructor.
+4. Prepara el mensaje. Abrir el correo requiere completar el destinatario. El prototipo no lo envía.
+5. Reinicia durante la espera. El chat vuelve al saludo y descarta la respuesta pendiente.
+
+## Cambios de la revisión técnica
+
+La respuesta instantánea ocultaba la espera. Ahora hay un estado de carga. La ayuda antes mencionaba varios posibles destinatarios. Ahora identifica al instructor de RIWI y se mantiene junto al campo de consulta.
+
+## Prueba con otro equipo
+
+Pendiente de realizar. Pedir al equipo que encuentre una fuente y solicite ayuda tras una pregunta desconocida sin darle indicaciones. Registrar únicamente lo observado.
+
+Equipo y fecha | Tarea | Dificultad observada | Cambio realizado | Resultado al repetir
+---|---|---|---|---
+Pendiente | Buscar fuente y solicitar ayuda | — | — | —
+
+## Review de la sesión – LUMI AI
 
 Durante esta actividad desarrollamos LUMI AI, un prototipo de asistente virtual utilizando HTML, CSS y JavaScript.
 
